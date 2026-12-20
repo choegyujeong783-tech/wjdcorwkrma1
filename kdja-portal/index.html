@@ -121,7 +121,7 @@ body.v-sub #view{display:block}
 .article .sub{font-size:18px;color:#374151;border-left:4px solid var(--navy);padding-left:12px;margin:14px 0}
 .article .body{font-size:17px;line-height:1.85;white-space:pre-wrap}
 .article .thumb{margin:20px 0;aspect-ratio:16/9}
-.back{display:inline-block;margin-bottom:10px;color:var(--muted);font-size:14px;cursor:pointer}
+.back{display:inline-block;margin:0 14px 10px 0;color:var(--muted);font-size:14px;cursor:pointer}
 .cat-list{max-width:1000px;margin:30px auto;padding:0 20px}
 .cat-list li{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cat-list li .thumb{width:200px;min-width:200px}
@@ -249,10 +249,95 @@ const DEFAULT={
  ].map(([id,cat,title,sub,body,date,author,grad,featured,views])=>({id,cat,title,sub,body:body||"(본문을 입력하세요 — 편집 모드 > 기사 > 수정)",date,author,grad,featured:!!featured,views,img:""}))
 };
 
+/*PRESS-START*/
+/* ===== 2026.12.20 보도자료 기사화 (Gmail 수신분) ===== */
+const PRESS_20261220=[
+ {id:31,cat:"경제",date:"2026.12.20",author:"최규정 기자",grad:0,featured:true,views:0,img:"img/20261220-lh-mou.jpg",
+  cap:"▲ 이성훈 LH 사장(오른쪽)과 정근식 서울시교육감이 지난 18일 서울시교육청에서 열린 ‘학교용지 복합개발사업 업무협약식’에서 기념촬영을 하고 있다. (사진=LH 제공)",
+  title:"LH, 서울시교육청과 ‘학교용지 복합개발’ 본격화… 옛 공항고 부지 속도",
+  sub:"유휴·노후 학교용지에 주거·교육시설 복합 조성… 2027년 사업계획 승인 목표",
+  body:`한국토지주택공사(LH)가 서울시교육청과 손잡고 도심 내 유휴·노후 학교용지를 주거·교육시설로 복합개발하는 사업에 속도를 낸다.
+
+LH는 지난 18일 서울시교육청에서 서울시교육청과 ‘학교용지 복합개발사업’ 업무협약(MOU)을 체결했다고 20일 밝혔다. 협약식에는 이성훈 LH 사장과 정근식 서울시교육감이 참석했다.
+
+학교용지 복합개발사업은 도심 내 쓰지 않는 학교용지에 공공주택과 생활 SOC(사회기반시설)를 함께 조성하는 사업이다. 한정된 도심 공간을 효율적으로 활용해 신규 주택을 공급하는 동시에 지역 생활인프라를 확충할 수 있다는 점이 특징이다.
+
+정부는 지난 8월 ‘전월세 및 매매시장 안정을 위한 주택 신속공급 방안(8·13 대책)’을 통해 옛 공항고 부지를 포함한 4곳, 1,438가구 규모의 1차 선도사업을 발표했다. 대상지는 서울 옛 공항고(270가구), 수원 권선2중(276가구)·수오고(497가구), 용인 흥이중(395가구)이다. 이어 9월 「학교용지 복합개발 지원을 위한 특별법」이 공포되면서 사업 추진의 제도적 기반이 마련됐다.
+
+이번 협약에 따라 두 기관은 ▲학교용지 복합개발 후보지 공동 발굴 ▲주거·교육시설 복합개발 사업 전반의 협력 ▲옛 공항고 부지 내 공동주택 및 학생체육관 복합개발 ▲사업 활성화를 위한 제도개선과 지속적인 협력체계 구축 등에 힘을 모으기로 했다.
+
+특히 1차 선도사업지인 옛 공항고 부지의 활용 방안과 학생체육관 조성 등 주요 현안을 긴밀히 협의해 사업 속도를 높일 계획이다. LH는 2027년 옛 공항고 부지의 복합개발 추진방식을 확정하고 복합개발사업계획 승인을 추진할 예정이다.
+
+이성훈 LH 사장은 “학교용지 복합개발 사업은 주택공급 확대와 지역 생활 인프라 확충이라는 두 가지 과제를 동시에 풀어낼 수 있는 대안”이라며 “옛 공항고 부지 등 선도사업을 차질 없이 완수하는 한편, 신규 후보지 발굴에도 속도를 더해 도심 주택공급 확대에 최선을 다하겠다”고 말했다.`},
+ {id:32,cat:"전국 소식",date:"2026.12.20",author:"최규정 기자",grad:3,featured:true,views:0,img:"img/20261218-gwangmyeong-forum.jpg",
+  cap:"▲ 박승원 광명시장이 지난 18일 평생학습원에서 열린 ‘2026 광명시 평생학습 행복포럼’에서 인사말을 하고 있다. (사진=광명시 제공)",
+  title:"[경기 광명] “배움으로 행복을 채우다”… 광명시, 평생학습 행복포럼 개최",
+  sub:"시민 300여 명 참여… 정재찬 교수 인문학 강연에 체험·공연 프로그램 더해",
+  body:`경기 광명시(시장 박승원)가 배움의 즐거움을 나누고 행복한 삶의 의미를 되새기는 평생학습 행복포럼을 열었다.
+
+광명시는 지난 18일 평생학습원에서 시민 300여 명이 참석한 가운데 ‘2026 광명시 평생학습 행복포럼 오! 해피데이’를 개최했다고 밝혔다.
+
+‘평생학습도시 광명, 행복한 삶을 배우다’를 주제로 열린 이번 포럼은 시민들이 삶과 행복의 의미를 돌아보고 서로의 경험과 생각을 나누는 시민 참여형 행사로 꾸려졌다.
+
+행복수업에서는 정재찬 한양대학교 국어교육과 교수가 ‘시와 함께하는 잘 먹고 잘 사는 법’을 주제로 강연했다. 정 교수는 시와 문학을 바탕으로 일상의 의미를 짚고, 행복하게 잘 살아가는 방법을 성찰하는 인문학적 이야기를 풀어냈다.
+
+행사장 곳곳에서는 시민들이 직접 참여하는 프로그램도 펼쳐졌다. 로비에서는 ▲스투키 미니 트리 만들기 ▲감성 머리핀 만들기 ▲성탄절 카드 작성 ▲자유 포토존 등 체험 프로그램이 운영됐고, 도란도란쉼터에서는 피아노와 가야금의 퓨전 공연, 재즈 트리오 공연이 이어지며 연말 분위기를 더했다.
+
+박승원 광명시장은 “행복은 멀리 있는 것이 아니라 자신의 마음을 돌보고 주변 사람들과 함께 걸어가는 삶 속에 있다”며 “시민들이 배움을 매개로 함께 성장하는 평생학습도시 광명을 만들겠다”고 말했다.
+
+광명시는 앞으로도 시민 누구나 배움의 기회를 누릴 수 있도록 생애주기별 평생학습 프로그램을 확대하고, 시민 참여형 평생학습 문화를 확산해 나갈 계획이다.`},
+ {id:33,cat:"경제",date:"2026.12.20",author:"최규정 기자",grad:1,featured:false,views:0,img:"",cap:"",
+  title:"[인사] 우리금융지주·우리은행",
+  sub:"지주 부사장 5명·은행 부행장 5명 승진… 본부장급 대규모 인사",
+  body:`우리금융그룹은 18일 우리금융지주와 우리은행 임원 및 본부장 인사를 발표했다.
+
+우리금융지주에서는 전략·경영지원·브랜드·소비자보호부문과 홍보실 등 5명이 부사장으로 승진했고, 우리은행에서는 기관·금융소비자보호·브랜드전략·HR그룹과 홍보실 등 5명이 부행장으로 승진했다. 이정섭 브랜드 담당과 김익중 홍보실 담당은 지주 부사장과 은행 부행장 승진 명단에 함께 이름을 올렸다. 명단은 다음과 같다.
+
+【우리금융지주】
+◆ 부사장 〈승진〉 △전략부문 양기현 △경영지원부문 박제성 △브랜드부문 이정섭 △소비자보호부문 오지영 △홍보실 김익중
+◆ 부사장 〈전보〉 △리스크관리부문 김지일
+◆ 상무 〈전보〉 △성장지원부문 고원명
+◆ 상무 〈신임〉 △정보보호센터 박진호
+◆ 본부장 〈승진〉 △전략기획부 조가창 △회계부 이동익
+
+【우리은행】
+◆ 부행장 〈승진〉 △기관그룹 박성민 △금융소비자보호그룹 한오현 △브랜드전략그룹 이정섭 △HR그룹 김병규 △홍보실 김익중
+◆ 부행장 〈전보〉 △영업추진그룹 이해광 △고객자산관리그룹 김선 △여신그룹 한세룡
+◆ 상무 〈승진〉 △연금신탁그룹 김준석 △자금시장그룹 김성열 △업무지원그룹 이종화
+◆ 상무 〈신임〉 △정보보호본부 박진호
+◆ 본부장 〈승진〉 △리테일전략부 김광연 △고객센터 백수아 △프로젝트금융본부 이대성 △IT그룹 장태준 △IT혁신본부 정동식 △금융개발본부 박귀선 △신용리스크부 김도근 △검사본부 조조연 △강동송파영업본부 예희승 △서초영업본부 이정한 △중앙영업본부 윤진영 △인천영업본부 겸 남동/송도BIZ프라임센터 유호성 △경기남부영업본부 겸 화성/평택BIZ프라임센터 이명호 △부산동부울산영업본부 겸 울산BIZ프라임센터 조군창 △남부기업영업본부 김범준 △서초기업영업본부 박나영 △WM2영업본부 김민정 △WM3영업본부 김희준 △WM4영업본부 조수진 △서부기관영업본부 박지영 △본점영업부 김진표 △글로벌영업추진부(중국우리은행 파견 부법인장) 한경우 △생산적금융광화문BIZ프라임센터 김영종
+◆ 본부장 〈전보〉 △WM리테일상품본부 박일건 △투자금융본부 김홍익 △기업심사부 박정윤 △기업경영개선본부 최영민 △여신감리본부 이상헌 △강남2영업본부 구은아 △동부영업본부 신진호 △서부영업본부 김충훈 △강남기업영업본부 장원영 △여의도기업영업본부 최준연 △종로기업영업본부 박용철 △중앙기업영업본부 이태현 △WM1영업본부 박정순 △동부기관영업본부 박천재 △생산적금융강남BIZ프라임센터 최봉계 △우리BIZ어드바이저센터 김병진
+◆ 소속장 〈전보〉 △영업추진부장 배윤섭 △영업기획부장 송준`},
+ {id:34,cat:"포토뉴스",date:"2026.12.20",author:"최규정 기자",grad:4,featured:false,views:0,img:"img/20261218-hwaseong-safety.jpg",
+  cap:"▲ 지난 18일 열린 ‘2026년 4분기 화성특례시 안전도시실무위원회’ 참석자들이 기념촬영을 하고 있다. (사진=화성특례시 제공)",
+  title:"[포토] 화성특례시 이모저모… 안전도시위원회·북콘서트·이웃돕기 성금 기탁",
+  sub:"화성특례시 취재지원자료(12월 20일자) 사진으로 본 주요 소식",
+  body:`경기 화성특례시가 20일 배포한 취재지원자료 사진으로 지난 18~19일 지역 주요 소식을 정리했다.
+
+■ 안전도시실무위원회 — 18일 열린 ‘2026년 4분기 화성특례시 안전도시실무위원회’에서 참석자들이 올해 추진 성과를 공유하고 내년도 중점 안전사업 추진 방향을 논의했다.
+
+■ 공직자 북콘서트 — 송길영 작가가 18일 화성특례시청 대강당에서 열린 ‘2026년 공직자 북콘서트’에서 ‘AI 시대, 우리는 어떻게 일할 것인가’를 주제로 강연했다.
+
+■ 이웃돕기 성금 기탁 — 최규연 한국공인중개사협회 화성병점구지회장과 이택구 병점구청장이 18일 이웃돕기 성금 기탁식에서 참석자들과 기념촬영을 했다.
+
+■ 장학금 기탁 — 18일 열린 ㈜해동산전 저소득층 학생 장학금 기탁식에서 이삼구 ㈜해동산전 대표와 홍노미 만세구청장이 기념촬영을 했다.
+
+■ 모바일보건소시스템 최우수상 — 만세구보건소가 ‘2026년 모바일보건소시스템(MPHIS) 활용 성과대회’에서 최우수상을 받았다.
+
+■ 어린이·청소년의회 해단식 — 19일 시청 대강당에서 ‘제9대 화성시 어린이·청소년의회 해단식’이 열렸다.
+
+■ 금연 캠페인 — 동탄구보건소 관계자와 금연지도원 등이 18일 동탄역 인근에서 시민들에게 금연 안내문을 배부했다.
+
+■ 규제혁신 우수공무원 — 18일 화성특례시의회 다목적강당에서 ‘2026년 규제혁신 우수공무원’ 본선 심사가 열려 우수공무원이 선발됐다.`}
+];
+DEFAULT.articles.push(...PRESS_20261220);
+/*PRESS-END*/
+
 /* ================= 상태 / 저장 ================= */
 const KEY="kdja-portal-v1";
 let S=load();
-function load(){let r=null;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.articles)r=s}catch(e){}r=r||structuredClone(DEFAULT);r.site.banners=r.site.banners||{};r.site.paperName=r.site.paperName??"일간기자협회보";return r}
+function load(){let r=null;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.articles)r=s}catch(e){}if(r){r.seenIds=r.seenIds||DEFAULT.articles.filter(a=>a.id<=30).map(a=>a.id);/* 30번까지는 최초 버전 기본 기사 */DEFAULT.articles.forEach(a=>{if(!r.seenIds.includes(a.id)){const c=structuredClone(a);if(r.articles.some(x=>x.id===c.id))c.id=Math.max(...r.articles.map(x=>x.id))+1;r.articles.push(c);r.seenIds.push(a.id)}})}
+ r=r||structuredClone(DEFAULT);r.seenIds=r.seenIds||DEFAULT.articles.map(a=>a.id);r.site.banners=r.site.banners||{};r.site.paperName=r.site.paperName??"일간기자협회보";return r}
 function save(msg){localStorage.setItem(KEY,JSON.stringify(S));if(msg)toast(msg)}
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800)}
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -364,7 +449,7 @@ function route(){
   if(a){a.views=(a.views||0)+1;save();
    html=`<article class="article"><a class="back" href="#">← 홈으로</a><span class="cat-tag" style="color:var(--red)">${esc(a.cat)}</span><h1>${esc(a.title)}</h1>
    <span class="meta">${esc(a.date)}${a.author?" · "+esc(a.author):""} · 조회 ${a.views}</span>${a.sub?`<div class="sub">${esc(a.sub)}</div>`:""}
-   ${thumb(a)}<div class="body">${esc(a.body)}</div>
+   ${thumb(a)}${a.cap?`<p class="meta" style="margin:-12px 0 18px">${esc(a.cap)}</p>`:""}<div class="body">${esc(a.body)}</div>
    <div class="row" style="margin-top:30px"><button class="btn line sm" onclick="openForm(${a.id})">✎ 이 기사 수정</button></div></article>`}
  }else if(h.startsWith("nav-")){const n=S.site.nav[+h.slice(4)];if(n)html=n.cats.length===1?listView(n.cats[0],inCats(n.cats),groupOf(n.cats[0])):listView(n.label,inCats(n.cats),{group:"협회보·소식",tabs:n.cats})}
  else if(h.startsWith("cat-")){const c=h.slice(4);html=listView(c,inCats([c]),groupOf(c))}
@@ -418,6 +503,7 @@ function renderPanel(){
    <div><label>기자/필자</label><input id="f_author" value="${esc(a.author)}"></div></div>
   <label>대표 이미지 (URL 입력 또는 파일 선택)</label><input id="f_img" value="${esc(a.img&&a.img.startsWith("data:")?"(업로드한 이미지)":a.img)}" placeholder="https://...">
   <input type="file" id="f_file" accept="image/*" style="margin-top:6px">
+  <label>사진 설명</label><input id="f_cap" value="${esc(a.cap||"")}">
   <label>이미지 없을 때 배경색</label><select id="f_grad">${GRADS.map((g,i)=>`<option value="${i}" ${i==a.grad?"selected":""} style="background:linear-gradient(90deg,${g});color:#fff">색상 ${i+1}</option>`).join("")}</select>
   <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="f_feat" style="width:auto" ${a.featured?"checked":""}> 메인 슬라이드에 노출</label>
   <div class="row"><button class="btn" onclick="saveArticle()">저장</button><button class="btn gray" onclick="tab='articles';renderPanel()">목록</button>
@@ -428,7 +514,7 @@ function renderPanel(){
    const v=id=>document.getElementById(id).value.trim();
    if(!v("f_title"))return toast("제목을 입력하세요");
    const imgv=v("f_img");const img=imgv==="(업로드한 이미지)"?uploaded:imgv;
-   const data={cat:v("f_cat"),title:v("f_title"),sub:v("f_sub"),body:document.getElementById("f_body").value,date:v("f_date"),author:v("f_author"),img:img||"",grad:+v("f_grad"),featured:document.getElementById("f_feat").checked};
+   const data={cat:v("f_cat"),title:v("f_title"),sub:v("f_sub"),body:document.getElementById("f_body").value,date:v("f_date"),author:v("f_author"),cap:v("f_cap"),img:img||"",grad:+v("f_grad"),featured:document.getElementById("f_feat").checked};
    if(editId!=null)Object.assign(get(editId),data);else{const id=Math.max(0,...S.articles.map(x=>x.id))+1;S.articles.push({id,views:0,...data});editId=id}
    save("저장되었습니다");renderAll();
   };
@@ -489,7 +575,7 @@ function exportHTML(){
  doc.body.className="";doc.getElementById("home").innerHTML="";doc.getElementById("view").innerHTML="";
  doc.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
  const sc=[...doc.scripts].pop();
- sc.textContent=sc.textContent.replace(/const DEFAULT=\{[\s\S]*?\n\};\n/,()=>"const DEFAULT="+JSON.stringify(S).replace(/<\//g,"<\\/")+";\n").replace('const KEY="kdja-portal-v1"','const KEY="kdja-portal-'+Date.now()+'"');
+ sc.textContent=sc.textContent.replace(/const DEFAULT=\{[\s\S]*?\n\};\n/,()=>"const DEFAULT="+JSON.stringify(S).replace(/<\//g,"<\\/")+";\n").replace(/\/\*PRESS-START\*\/[\s\S]*?\/\*PRESS-END\*\//g,"").replace('const KEY="kdja-portal-v1"','const KEY="kdja-portal-'+Date.now()+'"');
  download("index.html","<!DOCTYPE html>\n"+doc.documentElement.outerHTML,"text/html");
 }
 
