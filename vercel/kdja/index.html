@@ -549,7 +549,7 @@ const MENU = [
   { key:'assoc', name:'협회 사업', subs:[
     ['notice','협회 공지사항'],['forum','교육·세미나·포럼'],['welfare','회원복지'],['award','우수 언론인 시상'],['book','회보·간행물'],['move','회원 소식']]},
   { key:'support', name:'지원사업', link:'#support', base:'#support-', subs:[
-    ['advisor','자문위원'],['project','사업지원'],['member','회원지원'],['press','협회보도'],['program','회원사업']]},
+    ['advisor','자문위원'],['project','사업지원'],['member','회원지원'],['press','협회보도']]},
   { key:'report', name:'기사제보', link:'#report', base:'#report-', subs:[
     ['incident','사건사고'],['graft','비리제보'],['money','금융제보'],['industry','산업제보']]},
 ];
@@ -1077,7 +1077,7 @@ function pagePolicy(k){
     <p>사단법인 한국일간기자협회(이하 “협회”)의 ${POLICY[k]} 전문이 이곳에 게시됩니다.</p></section></div>`;
 }
 /* ---------------------------------------------------------------------
-   지원사업 분야별 명단 (5개 메뉴 × 10개 분야) — 위촉되면 아래 항목에 name(성명), title(소속·직함),
+   지원사업 분야별 명단 (4개 메뉴 × 10개 분야) — 위촉되면 아래 항목에 name(성명), title(소속·직함),
    photo(사진 파일 경로 또는 주소), career(약력, 여러 줄)를 입력하세요.
    한 분야에 여러 명이면 같은 group·field 로 줄을 복사해 추가합니다.
    --------------------------------------------------------------------- */
@@ -1086,7 +1086,6 @@ const ADV_GROUPS = [
   ['project','사업지원','협회 목적사업의 기획과 운영을 분야별로 지원합니다.'],
   ['member','회원지원','회원의 취재 활동과 권익 보호를 분야별로 지원합니다.'],
   ['press','협회보도','일간기자협회보의 취재·보도를 분야별로 맡습니다.'],
-  ['program','회원사업','회원이 함께 참여하는 사업을 분야별로 운영합니다.'],
 ];
 const ADVISORS = [
   /* 자문위원 */
@@ -1133,17 +1132,6 @@ const ADVISORS = [
   {group:'press', field:'환경·안전', role:'환경, 재난·안전 보도', name:'', title:'', photo:'', career:[]},
   {group:'press', field:'기획·인터뷰', role:'기획특집, 인물 인터뷰', name:'', title:'', photo:'', career:[]},
   {group:'press', field:'사진·영상', role:'포토뉴스, 영상 취재', name:'', title:'', photo:'', career:[]},
-  /* 회원사업 */
-  {group:'program', field:'회원 친선', role:'정기총회 연계 친선 행사', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'복지제휴', role:'회원 복지 제휴 발굴, 안내', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'합동취재', role:'지부 중심 합동취재팀 운영', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'회보 발간', role:'연 1회 회보 편집, 발간', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'단행본·간행물', role:'회원 저술, 자료집 발간', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'취재 연구모임', role:'분야별 취재 사례 연구', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'데이터 취재', role:'공시·통계 활용 공동 취재', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'공정보도 모니터링', role:'보도 점검, 결과 연구·공유', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'지역사회 공헌', role:'지역 봉사, 미디어 교육 기부', name:'', title:'', photo:'', career:[]},
-  {group:'program', field:'회원 교류', role:'지부·회원사 간 교류', name:'', title:'', photo:'', career:[]},
 ];
 function advCard(a){
   const blank = !a.name;
